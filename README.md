@@ -94,3 +94,7 @@ library, so it cannot replace a run with real sensors.
 - E+E Elektronik, *Specification E2 Interface*, version 4.1
 - E+E Elektronik, application note AN1611-1, *E2 Interface for EE871, EE892 and EE893*
 - E+E Elektronik, data sheet EE893
+
+## Licence
+
+MIT, see `LICENSE`.
