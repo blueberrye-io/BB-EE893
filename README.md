@@ -82,6 +82,20 @@ for too long) or `E2_BUS_BUSY` (a line is stuck low).
 - `ManySensors`: up to 20 EE893 on an Arduino Mega together with a Sensirion SCD41 and SCD30, one line
   per sensor and round for later evaluation
 
+## Recording and evaluating
+
+Two small tools for the `ManySensors` sketch, in `tools/`:
+
+```bash
+python3 tools/log_serial.py /dev/cu.usbmodem1101 messung.csv     # writes every line with the time of the PC
+python3 tools/evaluate.py messung.csv --plots bilder             # table per sensor, spread, old against new
+```
+
+`log_serial.py` needs nothing but Python (macOS, Linux). `evaluate.py` needs numpy, and matplotlib for the plots.
+It prints for every EE893 the mean, the deviation from the median of all EE893 and from each reference sensor,
+the noise and the number of failed reads. Both were tested with a simulated recording of 20 sensors with known
+errors, not with real data yet.
+
 ## Tests
 
 `make -C extras/test` builds the library for the PC and runs it against a simulated sensor: start and stop,
